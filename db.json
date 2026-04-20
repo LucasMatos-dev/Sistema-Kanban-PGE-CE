@@ -1,0 +1,53 @@
+{
+  "tarefas": [
+    {
+      "titulo": "Configurar ambiente Angular 19",
+      "descricao": "Instalar nvm, node 22, angular cli 19, e dependencias iniciais.",
+      "dataEntrega": "2026-05-13T03:00:00.000Z",
+      "prioridade": "Alta",
+      "tags": [
+        "setup",
+        "angular"
+      ],
+      "status": "Concluído",
+      "id": "1"
+    },
+    {
+      "id": "2",
+      "titulo": "Implementar Quadro Kanban",
+      "descricao": "Usar p-dragDrop ou cdkDrag para as colunas",
+      "dataEntrega": "2026-04-20T00:00:00.000Z",
+      "prioridade": "Urgente",
+      "tags": [
+        "frontend",
+        "dragdrop"
+      ],
+      "status": "Em Andamento"
+    },
+    {
+      "titulo": "Implementar Testes Unitários",
+      "descricao": "Criar testes unitários para os serviços, componentes e lógica de estado (Signals). Cobrir validações do formulário e operações CRUD.",
+      "dataEntrega": "2026-04-25T00:00:00.000Z",
+      "prioridade": "Média",
+      "tags": [
+        "testing",
+        "jasmine"
+      ],
+      "status": "Testando",
+      "id": "3"
+    },
+    {
+      "id": "4",
+      "titulo": "Revisar Design System",
+      "descricao": "Ajustar paleta de cores PGE-CE",
+      "dataEntrega": null,
+      "prioridade": "Baixa",
+      "tags": [
+        "design",
+        "css"
+      ],
+      "status": "A Fazer"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

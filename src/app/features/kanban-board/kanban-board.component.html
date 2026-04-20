@@ -1,0 +1,82 @@
+<div class="board-page-container">
+  
+  <!-- Filters Bar -->
+  <div class="filters-bar">
+    <div class="filters-left">
+      <div class="search-wrapper">
+        <i class="pi pi-search"></i>
+        <input type="text" pInputText placeholder="Buscar por título ou tag..." 
+               [(ngModel)]="searchTerm" 
+               (ngModelChange)="onSearchChange()" />
+      </div>
+
+      <p-select [options]="priorityOptions" 
+                [(ngModel)]="selectedPriority" 
+                (ngModelChange)="onPriorityChange($event)"
+                placeholder="Prioridade"
+                optionLabel="label"
+                optionValue="value"
+                styleClass="filter-select">
+      </p-select>
+
+      <p-datepicker [(ngModel)]="selectedDateRange" 
+                    selectionMode="range" 
+                    [readonlyInput]="true" 
+                    placeholder="Intervalo de Datas"
+                    (ngModelChange)="onDateRangeChange($event)"
+                    dateFormat="dd/mm/yy"
+                    [showIcon]="true"
+                    styleClass="filter-date">
+      </p-datepicker>
+
+      <button *ngIf="searchTerm || selectedPriority || selectedDateRange" 
+              class="clear-filters-btn"
+              pTooltip="Limpar Filtros"
+              (click)="clearFilters()">
+        <i class="pi pi-filter-slash"></i>
+      </button>
+    </div>
+
+    <p-button label="Nova Tarefa" 
+              icon="pi pi-plus" 
+              (onClick)="openNewTask()"
+              styleClass="new-task-btn">
+    </p-button>
+  </div>
+
+  <!-- Kanban Columns -->
+  <div class="board-columns-container" cdkDropListGroup>
+    <app-kanban-column
+      *ngFor="let status of statusList"
+      [status]="status"
+      [tasks]="tasksByStatus[status] || []"
+      (taskDropped)="onDrop($event, status)"
+      (view)="openTaskDetail($event)"
+      (edit)="openEditTask($event)"
+      (delete)="requestDeleteTask($event)"
+      (moveToCompleted)="quickMoveToCompleted($event)">
+    </app-kanban-column>
+  </div>
+
+</div>
+
+<app-task-form 
+  [(visible)]="isFormVisible" 
+  [taskToEdit]="editingTask"
+  (save)="onSaveTask($event)">
+</app-task-form>
+
+<app-confirm-modal
+  [(visible)]="isConfirmVisible"
+  title="Excluir Tarefa"
+  message="Essa ação não pode ser desfeita. Deseja continuar?"
+  confirmLabel="Excluir"
+  (confirm)="confirmDelete()">
+</app-confirm-modal>
+
+<app-task-detail
+  [(visible)]="isDetailVisible"
+  [task]="viewingTask"
+  (edit)="openEditTask($event)"
+  (complete)="quickMoveToCompleted($event)">
+</app-task-detail>

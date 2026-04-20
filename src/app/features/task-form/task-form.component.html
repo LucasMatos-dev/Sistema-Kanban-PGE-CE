@@ -1,0 +1,115 @@
+<p-dialog 
+  [header]="taskToEdit ? 'Editar Tarefa' : 'Nova Tarefa'" 
+  [(visible)]="visible" 
+  [modal]="true" 
+  [style]="{ width: '500px', 'max-width': '90vw' }"
+  (onHide)="onHide()">
+
+  <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form-grid">
+    
+    <!-- Título -->
+    <div class="field">
+      <label for="titulo" class="field-label">Título <span class="required">*</span></label>
+      <input 
+        id="titulo" 
+        type="text" 
+        pInputText 
+        formControlName="titulo" 
+        class="w-full"
+        placeholder="Digite o título da tarefa"
+        [appForbiddenWords]="['bug','problema']">
+      
+      <small class="error-msg" *ngIf="f['titulo'].touched && f['titulo'].errors?.['required']">Título é obrigatório.</small>
+      <small class="error-msg" *ngIf="f['titulo'].touched && f['titulo'].errors?.['minlength']">Mínimo de 5 caracteres.</small>
+      <small class="error-msg" *ngIf="f['titulo'].touched && f['titulo'].errors?.['maxlength']">Máximo de 80 caracteres.</small>
+      <small class="error-msg" *ngIf="f['titulo'].touched && f['titulo'].errors?.['forbiddenWord']">
+        A palavra "{{ f['titulo'].errors?.['forbiddenWord'].found }}" não é permitida no título.
+      </small>
+    </div>
+
+    <!-- Descrição -->
+    <div class="field">
+      <label for="descricao" class="field-label">Descrição</label>
+      <textarea 
+        id="descricao" 
+        rows="3" 
+        pTextarea 
+        formControlName="descricao" 
+        class="w-full"
+        placeholder="Descrição opcional da tarefa">
+      </textarea>
+    </div>
+
+    <div class="field-row">
+      <!-- Prioridade -->
+      <div class="field">
+        <label for="prioridade" class="field-label">Prioridade <span class="required">*</span></label>
+        <p-select 
+          id="prioridade" 
+          [options]="priorityOptions" 
+          formControlName="prioridade" 
+          placeholder="Selecione..." 
+          optionLabel="label" 
+          optionValue="value"
+          styleClass="w-full"
+          appendTo="body">
+        </p-select>
+        <small class="error-msg" *ngIf="f['prioridade'].touched && f['prioridade'].errors?.['required']">Prioridade é obrigatória.</small>
+      </div>
+
+      <!-- Status -->
+      <div class="field">
+        <label for="status" class="field-label">Status <span class="required">*</span></label>
+        <p-select 
+          id="status" 
+          [options]="statusOptions" 
+          formControlName="status" 
+          placeholder="Selecione..." 
+          optionLabel="label" 
+          optionValue="value"
+          styleClass="w-full"
+          appendTo="body">
+        </p-select>
+        <small class="error-msg" *ngIf="f['status'].touched && f['status'].errors?.['required']">Status é obrigatório.</small>
+      </div>
+    </div>
+
+    <!-- Data Entrega -->
+    <div class="field">
+      <label for="dataEntrega" class="field-label">
+        Data de Entrega
+        <span class="required" *ngIf="f['prioridade'].value === 'Urgente'">*</span>
+      </label>
+      <p-datepicker 
+        id="dataEntrega" 
+        formControlName="dataEntrega" 
+        dateFormat="dd/mm/yy" 
+        placeholder="Selecione o prazo"
+        styleClass="w-full"
+        appendTo="body">
+      </p-datepicker>
+      
+      <small class="error-msg" *ngIf="f['dataEntrega'].touched && f['dataEntrega'].errors?.['required']">Data é obrigatória para tarefas Urgentes.</small>
+      <small class="error-msg" *ngIf="f['dataEntrega'].touched && f['dataEntrega'].errors?.['pastDate']">A data não pode estar no passado.</small>
+    </div>
+
+    <!-- Tags -->
+    <div class="field">
+      <label for="tags" class="field-label">Tags (Máx 5)</label>
+      <p-chips 
+        id="tags" 
+        formControlName="tags" 
+        [max]="5"
+        placeholder="Digite e pressione Enter..."
+        styleClass="w-full">
+      </p-chips>
+      <small class="hint-msg">Pressione Enter após digitar cada tag.</small>
+    </div>
+
+    <div class="form-actions">
+      <p-button label="Cancelar" severity="secondary" [text]="true" (onClick)="onHide()"></p-button>
+      <p-button label="Salvar" type="submit" [disabled]="taskForm.invalid"></p-button>
+    </div>
+
+  </form>
+</p-dialog>
