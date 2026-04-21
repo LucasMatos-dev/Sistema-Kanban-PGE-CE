@@ -8,32 +8,32 @@ import { ButtonModule } from 'primeng/button';
   standalone: true,
   imports: [CommonModule, DialogModule, ButtonModule],
   template: `
-    <p-dialog 
-      [header]="title" 
-      [(visible)]="visible" 
-      [modal]="true" 
+    <p-dialog
+      [header]="title"
+      [(visible)]="visible"
+      [modal]="true"
       [style]="{ width: '400px' }"
       [draggable]="false"
       [resizable]="false"
       (onHide)="onHide()">
-      
-      <div class="confirm-content pt-3 pb-4">
-        <i class="pi pi-exclamation-triangle text-orange-500 mr-3" style="font-size: 2rem"></i>
-        <span>{{ message }}</span>
+
+      <div class="confirm-content">
+        <i class="pi pi-exclamation-triangle warn-icon"></i>
+        <span style="white-space: pre-line">{{ message }}</span>
       </div>
-      
+
       <ng-template pTemplate="footer">
-        <p-button 
-          [label]="cancelLabel" 
-          severity="secondary" 
-          [text]="true" 
-          icon="pi pi-times" 
+        <p-button
+          [label]="cancelLabel"
+          severity="secondary"
+          [text]="true"
+          icon="pi pi-times"
           (onClick)="onCancel()">
         </p-button>
-        <p-button 
-          [label]="confirmLabel" 
-          severity="danger" 
-          icon="pi pi-check" 
+        <p-button
+          [label]="confirmLabel"
+          severity="danger"
+          icon="pi pi-check"
           (onClick)="onConfirm()">
         </p-button>
       </ng-template>
@@ -43,7 +43,15 @@ import { ButtonModule } from 'primeng/button';
     .confirm-content {
       display: flex;
       align-items: center;
-      font-size: 1.1rem;
+      gap: 1rem;
+      font-size: 1.05rem;
+      padding: 0.75rem 0;
+    }
+
+    .warn-icon {
+      font-size: 2rem;
+      color: #f59e0b;
+      flex-shrink: 0;
     }
   `]
 })

@@ -9,20 +9,20 @@
         "setup",
         "angular"
       ],
-      "status": "Concluído",
+      "status": "Testando",
       "id": "1"
     },
     {
-      "id": "2",
       "titulo": "Implementar Quadro Kanban",
       "descricao": "Usar p-dragDrop ou cdkDrag para as colunas",
-      "dataEntrega": "2026-04-20T00:00:00.000Z",
+      "dataEntrega": "2026-04-22T03:00:00.000Z",
       "prioridade": "Urgente",
       "tags": [
         "frontend",
         "dragdrop"
       ],
-      "status": "Em Andamento"
+      "status": "Em Andamento",
+      "id": "2"
     },
     {
       "titulo": "Implementar Testes Unitários",
@@ -33,20 +33,20 @@
         "testing",
         "jasmine"
       ],
-      "status": "Testando",
+      "status": "Concluído",
       "id": "3"
     },
     {
-      "id": "4",
-      "titulo": "Revisar Design System",
-      "descricao": "Ajustar paleta de cores PGE-CE",
-      "dataEntrega": null,
-      "prioridade": "Baixa",
+      "titulo": "Configurar ambiente Angular 19",
+      "descricao": "teste 10",
+      "dataEntrega": "2026-04-22T03:00:00.000Z",
+      "prioridade": "Urgente",
       "tags": [
-        "design",
-        "css"
+        "tag",
+        "teste"
       ],
-      "status": "A Fazer"
+      "status": "A Fazer",
+      "id": "z6OE49Z-k3o"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

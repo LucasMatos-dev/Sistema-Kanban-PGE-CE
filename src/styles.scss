@@ -40,7 +40,9 @@
   --p-primary-active-color: var(--pge-primary-dark);
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -58,10 +60,10 @@ body {
 }
 
 /* ============================================
-   CDK DRAG & DROP — GLOBAL STYLES 
+   CDK DRAG & DROP — GLOBAL STYLES
    ============================================
-   These MUST be global because CDK appends 
-   the drag preview to <body>, outside any 
+   These MUST be global because CDK appends
+   the drag preview to <body>, outside any
    component's ViewEncapsulation.
    ============================================ */
 
@@ -95,4 +97,16 @@ body {
 /* Other cards in the list shift smoothly to make room during drag */
 .cdk-drop-list-dragging .cdk-drag:not(.cdk-drag-placeholder) {
   transition: transform 150ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* Hide any scrollbar that appears during drag */
+body.cdk-drag-drop-disabled-interactive,
+.cdk-drop-list-dragging {
+  overflow: hidden !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+
+  &::-webkit-scrollbar {
+    display: none !important;
+  }
 }
